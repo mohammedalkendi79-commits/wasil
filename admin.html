@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة أرقام وَاصِل</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12110F">
+<link rel="icon" href="assets/icon-192.png">
+<style>
+  :root{
+    --ink:#12110F; --bone:#EFEBE3; --cream:#E7E3DD; --olive:#3C4A3D;
+    --copper:#8F5F34; --sand:#C9B9A3; --paper:#FBFAF7; --muted:#6B665C;
+    --line:#DDD7CB; --danger:#8C3A2B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.7}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 22px 70px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{height:34px;width:auto}
+  .brand small{display:block;font-size:11.5px;color:var(--muted)}
+  h1{font-size:20px;font-weight:600}
+  .status{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:5px 12px;background:#fff}
+  .dot{width:7px;height:7px;border-radius:50%;background:#8C3A2B}
+  .dot.live{background:#3C4A3D}
+  .banner{margin-top:18px;background:#EFEBE3;border-inline-start:3px solid var(--copper);border-radius:10px;padding:12px 14px;font-size:13px;display:none}
+  .banner.on{display:block}
+  .banner b{font-weight:600}
+  .controls{display:flex;gap:8px;margin:22px 0 6px;flex-wrap:wrap;align-items:center}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:30px;padding:7px 16px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--muted)}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bone)}
+  .spacer{flex:1}
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .kpi .t{font-size:11.5px;color:var(--muted);letter-spacing:.2px}
+  .kpi .v{font-size:26px;font-weight:600;margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .kpi .d{font-size:11px;color:var(--muted);margin-top:4px}
+  section{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 22px}
+  h2{font-size:14px;font-weight:600;margin-bottom:2px}
+  .sub{font-size:11.5px;color:var(--muted);margin-bottom:16px}
+  .chart{display:flex;align-items:flex-end;gap:5px;height:170px;padding-top:8px}
+  .bar{flex:1;background:var(--cream);border-radius:5px 5px 3px 3px;position:relative;min-height:2px;transition:background .2s}
+  .bar:hover{background:var(--sand)}
+  .bar span{position:absolute;inset-inline:0;bottom:-22px;text-align:center;font-size:9.5px;color:var(--muted);white-space:nowrap}
+  .legend{display:flex;gap:16px;font-size:11.5px;color:var(--muted);margin-top:30px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:5px}
+  .funnel{display:grid;gap:9px;margin-top:6px}
+  .frow{display:grid;grid-template-columns:150px 1fr 64px 64px;gap:10px;align-items:center;font-size:12.5px}
+  .fbar{height:9px;border-radius:6px;background:var(--ink);opacity:.85}
+  .fbar.sand{background:var(--sand)}
+  .muted{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  th,td{text-align:start;padding:9px 6px;border-bottom:1px solid #F0EDE6}
+  th{color:var(--muted);font-weight:500;font-size:11.5px}
+  td b{font-weight:600}
+  .empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}
+  .unlock{max-width:380px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+  .unlock input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:14px 0 10px}
+  .unlock button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--ink);color:var(--bone);font:inherit;cursor:pointer}
+  footer{margin-top:30px;font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media(max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.frow{grid-template-columns:110px 1fr 52px 52px}}
+  @media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.wrap{padding:18px 14px 50px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="root"></div>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

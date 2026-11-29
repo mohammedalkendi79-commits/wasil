@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ودجت وَاصِل</title>
+<meta name="theme-color" content="#12110F">
+<link rel="stylesheet" href="styles.css">
+<style>
+body{display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:24px;overflow:auto}
+.wrap{max-width:420px;width:100%}
+.wg{width:100%;aspect-ratio:1.05;background:var(--ink);color:var(--cream);border-radius:34px;padding:22px;position:relative;overflow:hidden;box-shadow:0 30px 70px -30px rgba(18,17,15,.6)}
+.wg::after{content:'';position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(143,95,52,.35),transparent 65%);top:-90px;left:-60px}
+.wg .logo{height:26px;opacity:.9}
+.wg .big{font-size:22px;font-weight:300;margin-top:26px;line-height:1.35}
+.wg .sub{font-size:11.5px;color:rgba(231,227,221,.55);margin-top:4px}
+.wg .row2{display:flex;gap:8px;margin-top:18px}
+.wg .pill{flex:1;background:rgba(231,227,221,.07);border:1px solid rgba(231,227,221,.1);border-radius:14px;padding:10px 12px}
+.wg .pill b{display:block;font-size:15px;font-weight:500}
+.wg .pill span{font-size:9.5px;color:rgba(231,227,221,.5)}
+.wg .bar{height:3px;background:rgba(231,227,221,.12);border-radius:9px;margin-top:16px;overflow:hidden}
+.wg .bar i{display:block;height:100%;background:var(--cream);border-radius:9px}
+.wg .foot{position:absolute;bottom:16px;right:22px;left:22px;display:flex;justify-content:space-between;font-size:9.5px;color:rgba(231,227,221,.4)}
+.note{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.8}
+.btn{margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="wg" id="wg">
+    <img class="logo" src="assets/logo-cream.png" alt="واصل">
+    <div class="big" id="wTitle">تحميل…</div>
+    <div class="sub" id="wSub">—</div>
+    <div class="row2">
+      <div class="pill"><b id="wKcal">—</b><span>سعرة اليوم</span></div>
+      <div class="pill"><b id="wWater">—</b><span>مل ماء</span></div>
+    </div>
+    <div class="bar"><i id="wBar" style="width:0%"></i></div>
+    <div class="foot"><span id="wStreak">0 يوم التزام</span><span>WASIL</span></div>
+  </div>
+  <p class="note">هذه بطاقة اليوم السريعة. على أندرويد أضفها كاختصار من قائمة المتصفح «إضافة إلى الشاشة الرئيسية»، وعلى iOS من زر المشاركة ← «إضافة إلى الشاشة الرئيسية». الودجت الأصلي على الشاشة الرئيسية متاح في نسخة المتاجر (React Native + WidgetKit / Glance) ضمن حزمة الكود.</p>
+  <button class="btn full" onclick="location.href='index.html#/today'">فتح وَاصِل</button>
+</div>
+<script src="store.js"></script>
+<script>
+try{
+  const s=JSON.parse(WASIL_STORE.get('wasil.v2')||'null');
+  if(s&&s.plan){
+    const d=new Date(); const wd=d.getDay(); const si=s.plan.schedule[wd];
+    const name=si===null?'يوم استشفاء':s.plan.sessions[si].name;
+    const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    document.getElementById('wTitle').textContent=name;
+    document.getElementById('wSub').textContent=si===null?'مشي خفيف ٣٠ دقيقة':'حصة اليوم جاهزة';
+    document.getElementById('wWater').textContent=((s.logs.water[k]||0)*250);
+    const kcalT=Math.round((10*s.profile.weight+6.25*s.profile.height-5*s.profile.age+(s.profile.sex==='m'?5:-161))*s.profile.activity - (s.profile.goal==='cut'?450:0));
+    document.getElementById('wKcal').textContent=kcalT;
+    document.getElementById('wBar').style.width=(s.logs.sessions[k]?'100%':'12%');
+    document.getElementById('wStreak').textContent=(Object.keys(s.logs.sessions).length)+' حصة مكتملة';
+  }
+}catch(e){}
+</script>
+</body>
+</html>
